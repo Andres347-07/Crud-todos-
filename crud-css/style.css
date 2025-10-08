@@ -1,0 +1,122 @@
+/* ---------- Reset y base ---------- */
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  background:linear-gradient(180deg,#f6f8fb 0%, #ffffff 100%);
+  color:#102a43;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+
+/* ---------- Contenedor ---------- */
+.app{
+  width:100%;
+  max-width:920px;
+  background: #fff;
+  border-radius:16px;
+  box-shadow: 0 10px 30px rgba(16,42,67,0.08);
+  padding:20px;
+  display:grid;
+  grid-template-columns: 360px 1fr;
+  gap:20px;
+}
+
+/* ---------- Panel formulario (lado izquierdo) ---------- */
+.panel{
+  padding:20px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fbfcff,#f7f9fc);
+  border:1px solid rgba(16,42,67,0.04);
+}
+.panel h2{margin:0 0 12px 0;font-size:18px}
+label{display:block;font-size:13px;margin-top:12px;color:#264653}
+input[type="text"], textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(16,42,67,0.08);
+  background:#fff;
+  margin-top:6px;
+  font-size:14px;
+}
+textarea{min-height:96px;resize:vertical}
+.row{
+  display:flex;gap:8px;margin-top:12px;
+}
+button{
+  cursor:pointer;
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:14px;
+  box-shadow: 0 6px 18px rgba(16,42,67,0.06);
+}
+button.primary{
+  background:linear-gradient(180deg,#0ea5a4,#0b9a97);
+  color:white;
+}
+button.ghost{
+  background:transparent;
+  color:#0b7285;
+  border:1px solid rgba(11,114,133,0.08);
+}
+
+/* ---------- Lista (lado derecho) ---------- */
+.list{
+  padding:18px;
+  border-radius:12px;
+  border:1px solid rgba(16,42,67,0.04);
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-height:240px;
+}
+.list h3{margin:0 0 6px 0;font-size:16px}
+.todo{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:12px;
+  border-radius:10px;
+  transition:all .18s;
+  border:1px solid rgba(16,42,67,0.03);
+}
+.todo:hover{transform:translateY(-4px); box-shadow: 0 8px 20px rgba(16,42,67,0.04)}
+.todo .meta{flex:1}
+.todo .title{
+  font-weight:700;
+  font-size:15px;
+  margin:0 0 6px 0;
+}
+.todo .desc{font-size:13px;color:#475569;margin:0}
+.todo .controls{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.small{
+  font-size:12px;padding:6px 8px;border-radius:8px;border:0;
+  background:transparent;color:#0b7285;
+}
+
+/* estado */
+.badge{
+  display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;
+  background:rgba(11,114,133,0.08);color:#064e54;font-weight:600;
+}
+
+/* mensajes y carga */
+.muted{color:#64748b;font-size:13px}
+.center{display:flex;align-items:center;justify-content:center}
+.error{color:#b91c1c;font-weight:700}
+
+/* responsive */
+@media (max-width:880px){
+  .app{grid-template-columns:1fr; padding:12px}
+}

@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  crud-css:
+    image: yourdockerhubusername/crud-css:latest
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+  crud-bootstrap:
+    image: yourdockerhubusername/crud-bootstrap:latest
+    ports:
+      - "8082:80"
+    restart: unless-stopped
+
+  crud-tailwind:
+    image: yourdockerhubusername/crud-tailwind:latest
+    ports:
+      - "8083:80"
+    restart: unless-stopped

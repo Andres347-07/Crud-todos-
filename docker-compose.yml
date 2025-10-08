@@ -1,0 +1,28 @@
+version: "3.8"
+services:
+  crud-css:
+    build:
+      context: ./crud-css
+      dockerfile: Dockerfile
+    image: yourdockerhubusername/crud-css:local
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+  crud-bootstrap:
+    build:
+      context: ./crud-Bootstrap
+      dockerfile: Dockerfile
+    image: yourdockerhubusername/crud-bootstrap:local
+    ports:
+      - "8082:80"
+    restart: unless-stopped
+
+  crud-tailwind:
+    build:
+      context: ./crud-tailwind
+      dockerfile: Dockerfile
+    image: yourdockerhubusername/crud-tailwind:local
+    ports:
+      - "8083:80"
+    restart: unless-stopped

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRUD Todos — CSS puro (UI)</title>
+
+  <!-- Vincula tu hoja de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" aria-live="polite">
+    <!-- FORM / CREAR / EDITAR -->
+    <section class="panel" id="panel">
+      <h2 id="form-title">Crear Todo</h2>
+
+      <form id="todo-form" onsubmit="return false;">
+        <input type="hidden" id="edit-id" value="">
+
+        <label for="title">Título</label>
+        <input id="title" type="text" placeholder="Ej: Comprar materiales" required>
+
+        <label for="desc">Descripción</label>
+        <textarea id="desc" placeholder="Opcional"></textarea>
+
+        <label for="completed">Estado</label>
+        <div class="row" style="margin-top:6px">
+          <button type="button" class="ghost" id="toggle-completed">Pendiente</button>
+          <div style="flex:1"></div>
+        </div>
+
+        <div class="row" style="margin-top:16px">
+          <button class="primary" id="save-btn">Guardar</button>
+          <button class="ghost" id="reset-btn" type="button">Limpiar</button>
+        </div>
+
+        <p class="muted" style="margin-top:12px">
+          Todas las solicitudes van a: <code id="api-url">/Todos</code>
+        </p>
+        <p id="form-msg" class="muted"></p>
+      </form>
+    </section>
+
+    <!-- LISTADO -->
+    <section class="list" id="list">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3>Todos</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="ghost" id="refresh">Refrescar</button>
+          <span id="total" class="muted"></span>
+        </div>
+      </div>
+
+      <div id="todos-container" aria-live="polite">
+        <p class="muted">Cargando...</p>
+      </div>
+
+      <div id="list-msg" class="muted"></div>
+    </section>
+  </main>
+
+  <!-- Lógica JS -->
+  <script src="app.js"></script>
+</body>
+</html>
